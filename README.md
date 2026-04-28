@@ -1,97 +1,70 @@
 # Home Lab with SIEM Tool and Manager [Wazuh]
 I created a SIEM manager and a SIEM agent account to experience a real work SOC environment.
-# Social Engineering using SET
 
-## Summary
-Im presenting the process of a successful phishing attacking showing both sides the target and the attacker.
 ## Project Overview 
-### Resources:
-  I'll be using a VM to execute this project.
+
+In this first photo I created a virtualized lab environment using Oracle VirtualBox to simulate an enterprise security infrastructure. Within this environment, I deployed a Linux-based virtual machine using an Ubuntu ISO image, ensuring a stable and widely supported operating system for security operations.
+
+![Step 1.png](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%201.png)
 
 
-![Capturegg]([Step 1.png](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%201.png))
+# Step 2:
+
+ In the second photo I configured the virtual machine with appropriate system resources, including sufficient CPU allocation, memory, and storage. This step was critical to handle log ingestion, indexing, and real-time analysis workloads typically associated with SIEM platforms.
 
 
-# Attacker: Kali 2 Attack Machine
+![Capture](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%202.png)
 
-  I start in the command line.
+# Step 3
 
+After establishing the system baseline, I installed and configured the Wazuh SIEM solution via the command-line interface. This included adding the official Wazuh repository, importing GPG keys for package verification, and executing the automated installation script. The deployment successfully initialized core components such as the Wazuh manager, indexer, and dashboard, enabling centralized log collection, threat detection, and security monitoring capabilities. I also created credentials to login to the dashboard.
 
-![Capture44](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20112708.png)
+![Capture3](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%203.png)
 
-I used the code setoolkit to create my phishing attack and proceed with the steps going to option 1: Social Engineering Attacks, option 2: Website Attack Vectors, option 2: Metasploit Browser Exploit Method, and then option 1: Web Templates. 
+# Step 4
 
-![Capture3](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20112953.png)
-![Capture2](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113009.png)
-![Capture2](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113033.png)
-![Capture2](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113059.png)
+I accessed the Wazuh dashboard by navigating to the Linux host’s IP address over HTTPS (port 443), confirming secure connectivity to the SIEM interface.
 
 
+![Capture2](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%204.png)
 
+# Step 5
+
+Upon successful authentication, I reviewed the centralized dashboard, which provided visibility into security events, alerts, and identified vulnerabilities across the environment. The interface allowed me to monitor alert severity levels and gain insight into potential threats and system exposures in real time.
+
+
+![Capture2](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%205.png)
+
+# Step 6
+
+To extend endpoint visibility, I deployed the Wazuh Agent on a Windows system. After installation, I configured the agent to communicate with the Wazuh manager by specifying the manager’s IP address and importing the authentication key. This enabled secure registration of the endpoint.
+
+![Capture2](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%206.png)
+
+# Step 7
 
 Now to make sure to enter no for NAT/Port Forwarding.
 
-
-
 ![Captureii](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113134.png)
 
-
+# Step 8
 
 Now to enter the Host IP address
 
 ![Capture;;](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113240.png)
 
+# Step 9
 
 Now proceeding with the steps selecting option 3: Facebook email template, option 46: Metasploit Browser Autopwn, option 2: Windows reverse TCP Meterpreter, enter port 443, and then wait for the system to finish processing.
 
-
 ![eee](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113258.png)
+
+# Step 10
+
+
 ![Capturedd](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113317.png)
+
+#Step 11
+
 ![Capturedd](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113352.png)
-![Capturedd](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113410.png)
-![Capturedd](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113637.png)
 
-
-
-# Target: Windows Server 
-I start going through the opera mailing program and proceed to click on the facebook url.
-
-![Capturekkk](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113818.png)
-
-As normal the target wouldn't notice anything and begin to enter their login credentials.
-
-![Capturesdfsdf](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113912.png)
-
-
-# Back to the Attacker: Kali 2 Attack Machine
-I check the command line and see the target successfully logged in giving me full control of their device.
-
-![Capturesdfsdaf](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20115439.png)
-
-I type in the code session -l to fully see what device was connected to the url.
-
-![fffff](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20115511.png)
-
-Now I type the code session -i 1 to connect to the specific device.
-
-![fffff](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20115550.png)
-
-Now I proceed with steps to download specific files typing the code pwd to present directory, then type cd \ to change directory, then type ls to see the list in the current directory, type cd share to see files in the share folder, then type cd DeathStar to direct to the specific folder, and then gain access to the blueprint jpgs.
-
-![fffff](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20115615.png)
-
-![fffff](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20115635.png)
-
-![fffff](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20115704.png)
-
-![fffff](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20115723.png)
-
-![fffff](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20115757.png)
-
-![fffff](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20115925.png)
-
-Finally I type in the code download *.* /root downloading the jpgs to the attack machine where I can view them on the photos directory.
-
-![fffff](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20120003.png)
-
-![fffff](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20120121.png)
