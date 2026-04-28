@@ -43,28 +43,31 @@ To extend endpoint visibility, I deployed the Wazuh Agent on a Windows system. A
 
 # Step 7
 
-Now to make sure to enter no for NAT/Port Forwarding.
+During the initial deployment, the Wazuh agent failed to connect to the manager, as indicated in the log: the connection attempt to 192.168.86.209:1514 was unsuccessful. Upon investigation, it was determined that the authentication key configured on the agent was incorrect, preventing successful communication with the SIEM manager.
 
-![Captureii](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113134.png)
+![Captureii](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%207.png)
 
 # Step 8
 
-Now to enter the Host IP address
+After retrieving the correct authentication key, the agent was reconfigured and successfully started.
 
-![Capture;;](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113240.png)
+![Capture;;](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%208.png)
 
 # Step 9
 
-Now proceeding with the steps selecting option 3: Facebook email template, option 46: Metasploit Browser Autopwn, option 2: Windows reverse TCP Meterpreter, enter port 443, and then wait for the system to finish processing.
+Cheching the logs confirmed that the agent established a connection with the Wazuh manager, and all relevant modules, including File Integrity Monitoring (FIM), initialized correctly. Policy evaluations and security configuration assessments executed as expected, indicating the agent is now fully operational and actively monitoring the endpoint.
 
-![eee](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113258.png)
+![eee](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%209.png)
 
 # Step 10
 
+I went back to my linux virtual machine and saw that the agent account was able to connect to the SIEM manager
 
-![Capturedd](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113317.png)
+![Capturedd](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%2010.png)
 
 #Step 11
 
-![Capturedd](https://github.com/Silveshadow/Social-Engineering-using-SET/blob/main/Screenshot%202025-09-15%20113352.png)
+Finally, I was able to review the most recent alerts demonstrating that the agent is actively collecting and forwarding security telemetry to the manager. The alert data includes detailed system and network activity, indicating that monitoring and compliance modules are functioning as expected.
+
+![Capturedd](https://github.com/Silveshadow/Home-Lab-with-SIEM-Tool-and-Manager-Wazuh-/blob/main/Step%2011.png)
 
